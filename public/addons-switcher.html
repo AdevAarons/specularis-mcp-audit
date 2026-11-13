@@ -20,6 +20,9 @@
   .panel{ display:none; }
   .panel.show{ display:block; }
   .card{ background:var(--card); border-radius:20px; padding:40px 40px 36px; }
+  .card + .card{ margin-top:16px; }
+  .ptag{ display:inline-block; background:#e4ebfb; color:var(--blue); font-size:12px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:5px 11px; border-radius:20px; margin-bottom:10px; }
+  .pnote{ color:var(--muted); font-size:13px; margin:18px 0 0; }
   @media(max-width:520px){ .card{ padding:28px 24px; } }
 
   .ptitle{ font-size:22px; font-weight:600; color:var(--ink); }
@@ -43,9 +46,51 @@
     <button class="tab active" data-panel="p0">Earned Media &amp; Listicles</button>
     <button class="tab" data-panel="p1">Backlink Building</button>
     <button class="tab" data-panel="p2">AI Content &amp; SEO Strategy</button>
+    <button class="tab" data-panel="p6">Lead Generation</button>
     <button class="tab" data-panel="p5">MCP Server Ranking</button>
     <button class="tab" data-panel="p3">Website Design</button>
     <button class="tab" data-panel="p4">Free AI Audit</button>
+  </div>
+
+  <!-- Lead Generation -->
+  <div class="panel" id="p6">
+    <div class="card">
+      <span class="ptag">Growth</span>
+      <div class="ptitle">Lead Generation &mdash; Growth</div>
+      <div class="pprice">$2,500<span class="u"> USD/mo</span></div>
+      <div class="psub">500 exclusive leads a month, scored and sold once.</div>
+      <ul class="checks">
+        <li><span class="tick">&#10003;</span>500 exclusive leads a month, sold once
+          <span class="detail">Yours only. We never resell a lead to a competitor, which is the single biggest difference between a list you buy and a lead you can work.</span></li>
+        <li><span class="tick">&#10003;</span>Filtered to your actual buyer, not a category
+          <span class="detail">Industry, company size, location, revenue band, tech stack, hiring signals. We build the filter with you before the first batch.</span></li>
+        <li><span class="tick">&#10003;</span>Every lead carries a Fit Score
+          <span class="detail">Each record is scored against the criteria you set, so your reps work the strongest ones first instead of dialling a list top to bottom.</span></li>
+        <li><span class="tick">&#10003;</span>Verified before delivery, bad records replaced free
+          <span class="detail">B2B data decays about 3% a month and most providers run near 50% accuracy. We verify every record before it reaches you and replace anything that bounces.</span></li>
+        <li><span class="tick">&#10003;</span>Delivered weekly, straight into your CRM or as a sheet</li>
+      </ul>
+      <a href="https://calendly.com/specularisinc" target="_blank" rel="noopener" class="btn">Book a Strategy Call &rarr;</a>
+    </div>
+
+    <div class="card">
+      <span class="ptag">Scale</span>
+      <div class="ptitle">Lead Generation &mdash; Scale</div>
+      <div class="pprice">$5,000<span class="u"> USD/mo</span></div>
+      <div class="psub">1,500 exclusive leads a month, with verified phone numbers.</div>
+      <ul class="checks">
+        <li><span class="tick">&#10003;</span>Everything in Growth, at 1,500 leads a month</li>
+        <li><span class="tick">&#10003;</span>Verified phone numbers, not just email
+          <span class="detail">For teams that dial. Every number checked before it reaches you, same as the emails.</span></li>
+        <li><span class="tick">&#10003;</span>Deeper enrichment on the signals your offer sells on
+          <span class="detail">Renewal timing, growth and hiring signals, current vendors, digital footprint. We pick the signals with you, because what matters to an insurance brokerage is not what matters to a financial advisor.</span></li>
+        <li><span class="tick">&#10003;</span>A reason to call attached to each lead
+          <span class="detail">Not just a number to dial. Your rep opens with something specific about that business, which is a different conversation from a cold introduction.</span></li>
+        <li><span class="tick">&#10003;</span>Replacement guarantee on the whole file</li>
+      </ul>
+      <a href="https://calendly.com/specularisinc" target="_blank" rel="noopener" class="btn">Book a Strategy Call &rarr;</a>
+      <p class="pnote">Need more than 1,500 a month? That is an enterprise build. Tell us the volume and the criteria on the call and we will scope it.</p>
+    </div>
   </div>
 
   <!-- MCP Server Ranking -->
