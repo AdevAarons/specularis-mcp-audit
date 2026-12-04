@@ -2902,9 +2902,31 @@ const refreshBenchmarks = async () => {
   } finally { BENCH.busy = false; }
 };
 
-// Weekly, plus once shortly after boot. Never on a page view.
-setTimeout(() => { refreshBenchmarks().catch(() => {}); }, 20000);
-setInterval(() => { refreshBenchmarks().catch(() => {}); }, 30 * 86400000);  // monthly: a rebuild is ~94 engine calls
+// Opt-in only (BENCHMARKS=on). A rebuild walks all 47 sites and makes ~470 outbound
+// fetches — robots, homepage under several bot UAs, llms.txt, sitemap, plus Wikipedia
+// and HN lookups. Nothing paid is involved: refreshBenchmarks calls getCitationSignal
+// with paid=false, so no engine or search API is touched (the old "~94 engine calls"
+// note described the paid path, which this is not). The cost is our own bandwidth, and
+// it was never idle: ~400 MB/day egress measured over two quiet 48h windows, which held
+// the container permanently awake and made Railway app sleep impossible — the whole
+// $4.20/mo of this service. Rebuild on demand instead:
+//   POST /api/benchmarks/refresh?k=$DASHBOARD_KEY
+// Note the rows live in memory only, so a restart empties them until a refresh is run.
+const BENCHMARKS_AUTO = process.env.BENCHMARKS === "on";
+if (BENCHMARKS_AUTO) {
+  setTimeout(() => { refreshBenchmarks().catch(() => {}); }, 20000);
+  setInterval(() => { refreshBenchmarks().catch(() => {}); }, 30 * 86400000);
+}
+
+// Manual rebuild, same key as /dashboard. Returns immediately; poll /api/benchmarks
+// for progress rather than holding the request open for the length of a full pass.
+app.post("/api/benchmarks/refresh", (req, res) => {
+  const key = process.env.DASHBOARD_KEY || "";
+  if (!key || req.query.k !== key) return res.status(401).json({ error: "Unauthorized" });
+  if (BENCH.busy) return res.json({ ok: true, already_running: true, progress: BENCH.progress });
+  refreshBenchmarks().catch(() => {});
+  res.json({ ok: true, started: true, sites: BENCH_LIST.length });
+});
 
 app.get("/api/benchmarks", (_req, res) => {
   try {
@@ -3206,7 +3228,7 @@ const methodNotAllowed = (_req, res) => res.status(405).json({ jsonrpc: "2.0", e
 app.get("/mcp", methodNotAllowed);
 app.delete("/mcp", methodNotAllowed);
 
-setTimeout(() => { refreshBenchmarks().catch(() => {}); }, 8000);
+if (BENCHMARKS_AUTO) setTimeout(() => { refreshBenchmarks().catch(() => {}); }, 8000);
 app.listen(PORT, () => console.log(`Specularis MCP server listening on :${PORT} (POST /mcp)`));
 // deploy nudge 20260914T171208Z
 // deploy nudge 20260915T180527Z
