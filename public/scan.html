@@ -9,13 +9,18 @@
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
 <style>
   :root{ --blue:#2467E3; --ink:#111214; --mid:#5b6167; --soft:#8c9298; --rule:#dfe1e5;
-         --bg:#fdfdfc; --fail:#b3402c; --warn:#b07d1f; --good:#2f7d52; }
+         --bg:#fdfdfc; --fail:#b3402c; --warn:#b07d1f; --good:#2f7d52;
+         --cta:#2563EB; --cta-hover:#1d4ed8; --cta-ink:#fff;
+         --ask-bg:#fff; --ask-border:#9aa3af; --ask-shadow:0 10px 28px rgba(17,18,20,.10);
+         --ask-glow:rgba(37,99,235,.22); --ask-placeholder:#5f6770; }
   /* /scan?theme=dark — the free-audit section on specularisinc.com is #0a0a0f.
      Accent and semantics are lifted so they clear 4.5:1 on that ground; the
      brand blue itself is too dark to read as text on near-black. */
   :root.dark{ --blue:#79a0ff; --ink:#f4f5f7; --mid:#a6adb6; --soft:#7c838c; --rule:#24262d;
-              --bg:#0a0a0f; --fail:#e8705c; --warn:#e0a94a; --good:#57c98a; }
-  :root.dark form.ask, :root.dark form.mail{ border-bottom-color:var(--ink); }
+              --bg:#0a0a0f; --fail:#e8705c; --warn:#e0a94a; --good:#57c98a;
+              --ask-bg:#161821; --ask-border:#6b7382; --ask-shadow:0 12px 32px rgba(0,0,0,.42);
+              --ask-glow:rgba(37,99,235,.38); --ask-placeholder:#b4bcc6; }
+  :root.dark form.mail{ border-bottom-color:var(--ink); }
   :root.dark .markbox{ border-color:var(--rule); }
   :root.dark .rest{ border-top-color:var(--ink); }
   :root.dark input::placeholder{ color:#5d646d; }
@@ -31,18 +36,34 @@
   /* ask */
   h1{ font-size:clamp(28px,4.6vw,40px); font-weight:700; letter-spacing:-.035em; line-height:1.1; max-width:15ch; }
   .sub{ color:var(--mid); font-size:16px; margin-top:14px; max-width:46ch; }
-  form.ask{ display:flex; gap:0; margin:32px 0 0; border-bottom:1.5px solid var(--ink); max-width:460px; }
-  form.ask input{ flex:1; font:inherit; font-size:17px; padding:10px 2px; border:0; background:none; outline:none;
-    color:var(--ink); -webkit-text-fill-color:var(--ink); caret-color:var(--blue); }
-  form.ask input::placeholder{ color:#b6bbc0; }
-  form.ask button{ font:inherit; font-size:14px; font-weight:700; padding:10px 0 10px 18px; border:0;
-    background:none; color:var(--blue); cursor:pointer; letter-spacing:-.01em; }
-  form.ask button:disabled{ color:var(--soft); cursor:default; }
-  .hint{ font-size:13px; color:var(--soft); margin-top:12px; }
+  form.ask{ display:flex; align-items:stretch; gap:10px; margin:32px 0 0; max-width:580px;
+    padding:8px; border:2px solid var(--ask-border); border-radius:18px; background:var(--ask-bg);
+    box-shadow:var(--ask-shadow); }
+  form.ask:focus-within{ border-color:var(--cta); box-shadow:0 0 0 4px var(--ask-glow), var(--ask-shadow); }
+  form.ask input{ flex:1; min-width:0; font:inherit; font-size:18px; font-weight:600; padding:16px 12px;
+    border:0; border-radius:12px; background:transparent; outline:none;
+    color:var(--ink); -webkit-text-fill-color:var(--ink); caret-color:var(--cta); }
+  form.ask input::placeholder{ color:var(--ask-placeholder); font-weight:500; font-size:17px; opacity:1; }
+  form.ask button{ flex:none; font:inherit; font-size:16px; font-weight:800; padding:16px 18px; border:0;
+    border-radius:12px; background:var(--cta); color:var(--cta-ink); cursor:pointer; letter-spacing:-.015em;
+    white-space:nowrap; }
+  form.ask button:hover{ background:var(--cta-hover); }
+  form.ask button:focus-visible{ outline:2px solid var(--cta); outline-offset:2px; }
+  form.ask button:disabled{ opacity:.7; cursor:default; }
+  .hint{ font-size:14px; color:var(--mid); margin-top:14px; }
+  form.ask input:-webkit-autofill, form.ask input:-webkit-autofill:focus{
+    -webkit-text-fill-color:var(--ink);
+    -webkit-box-shadow:0 0 0 1000px var(--ask-bg) inset;
+    caret-color:var(--cta); }
   input:-webkit-autofill, input:-webkit-autofill:focus{
     -webkit-text-fill-color:var(--ink);
     -webkit-box-shadow:0 0 0 1000px var(--bg) inset;
     caret-color:var(--blue); }
+  @media (max-width:520px){
+    form.ask{ flex-direction:column; max-width:none; padding:10px; gap:8px; }
+    form.ask input{ font-size:17px; padding:14px 12px; }
+    form.ask button{ width:100%; padding:15px 16px; }
+  }
 
   /* Proof before the ask: a visitor who never scans still sees something real. */
   .pre{ margin-top:30px; padding-top:18px; border-top:1px solid var(--rule); max-width:580px; }
@@ -184,9 +205,9 @@
      headline and the explanatory copy as real text, so we drop ours: crawlers
      cannot read inside this frame, and that copy needs to live in the page HTML. */
   body.embed{ background:transparent; }
-  body.embed .wrap{ padding:0 0 8px; max-width:none; }
+  body.embed .wrap{ padding:6px 4px 12px; max-width:none; }
   body.embed h1, body.embed .sub{ display:none; }
-  body.embed form.ask{ margin-top:0; }
+  body.embed form.ask{ margin-top:0; max-width:none; }
 </style>
 <script>
   // Read the theme before first paint: a flash of white inside a black page is worse
@@ -203,8 +224,8 @@
   <h1>Can AI actually find you?</h1>
   <p class="sub">No signup. We look at your site the way ChatGPT, Claude and Perplexity do, then ask them a buyer question in your category.</p>
   <form class="ask" onsubmit="return run(event)">
-    <input id="d" placeholder="yourbusiness.com" autocomplete="off" spellcheck="false" required>
-    <button id="btn" type="submit">Check &rarr;</button>
+    <input id="d" placeholder="Enter your website (e.g. yourbusiness.com)" aria-label="Website URL" autocomplete="off" spellcheck="false" required>
+    <button id="btn" type="submit">Run Free Audit &rarr;</button>
   </form>
   <p class="hint">We don't need your email for this part.</p>
 
@@ -301,8 +322,17 @@ function postHeight(){
     parent.postMessage({ specularisScanHeight: h }, '*');
   }
 }
+function fitAskPlaceholder(){
+  const el = document.getElementById('d');
+  if (!el) return;
+  el.placeholder = window.matchMedia('(max-width:520px)').matches
+    ? 'Enter your website'
+    : 'Enter your website (e.g. yourbusiness.com)';
+}
+fitAskPlaceholder();
 addEventListener('load', postHeight);
-addEventListener('resize', postHeight);
+addEventListener('resize', () => { fitAskPlaceholder(); postHeight(); });
+addEventListener('DOMContentLoaded', fitAskPlaceholder);
 if (EMBED && 'ResizeObserver' in window) {
   addEventListener('DOMContentLoaded', () => new ResizeObserver(postHeight).observe(document.body));
 }
@@ -374,7 +404,7 @@ async function run(e){
     postHeight();
     renderBench(j);
   }catch(_){ err.textContent = 'Could not reach that site.'; err.style.display='block'; }
-  finally{ btn.disabled=false; btn.textContent='Check →'; }
+  finally{ btn.disabled=false; btn.textContent='Run Free Audit →'; }
   return false;
 }
 
